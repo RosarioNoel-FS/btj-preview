@@ -1,0 +1,132 @@
+/* Break the Jargon: brand theme + homepage sections.
+   Loads after case.css (the shared motion styles reused from the BTWN WRLDS build). */
+
+#bw-root {
+  --navy: #111A38; --teal: #36ADB4; --coral: #EF5B6B; --orange: #F5973B; --purple: #9B5FC0; --sun: #F2C14E; --paper: #FBF7F0;
+  --charcoal: var(--navy); --periwinkle: var(--teal); --cream: var(--paper);
+  --sans: 'Public Sans', 'Helvetica Neue', Arial, sans-serif; --serif: 'Kaushan Script', cursive; --disp: 'Bebas Neue', 'Arial Narrow', sans-serif;
+  --page-bg: var(--navy); --page-fg: #fff; --accent: var(--teal);
+}
+#bw-root .display { font-family: var(--disp); font-weight: 400; letter-spacing: 0.005em; line-height: 0.9; }
+#bw-root em { font-family: var(--serif); letter-spacing: 0; color: var(--accent); }
+#bw-root .brand img { width: auto; height: 84px; margin: -20px 0; filter: none; }
+#bw-root .role-name, #bw-root .stat-num, #bw-root .ticker span { font-family: var(--disp); font-weight: 400; letter-spacing: 0.01em; }
+#bw-root .btn { border-radius: 999px; }
+
+/* Small tag that marks stand-in content, so nothing fake reaches the live site by accident */
+#bw-root .ph { display: inline-block; font: 700 0.62rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 999px; background: var(--sun); color: var(--navy); vertical-align: middle; }
+#bw-root .mock-note { position: fixed; left: 1rem; bottom: 1rem; z-index: 80; background: var(--sun); color: var(--navy); font-size: 0.75rem; font-weight: 700; padding: 0.5rem 0.9rem; border-radius: 999px; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.5); }
+
+/* ---------- Shards (the confetti pieces from her logo) ---------- */
+#bw-root .shard { position: absolute; display: block; width: var(--s, 5rem); aspect-ratio: 1; background: var(--c, var(--teal)); clip-path: var(--p, polygon(12% 8%, 92% 0, 100% 62%, 40% 100%, 0 54%)); pointer-events: none; }
+#bw-root .shard.p2 { --p: polygon(0 30%, 70% 0, 100% 48%, 55% 100%); }
+#bw-root .shard.p3 { --p: polygon(20% 0, 100% 22%, 78% 100%, 0 70%); }
+#bw-root .shard.p4 { --p: polygon(50% 0, 100% 80%, 8% 100%); }
+#bw-root .drift { position: absolute; pointer-events: none; z-index: 0; }
+#bw-root .drift .shard { position: static; transform: rotate(var(--rot, 18deg)); }
+
+/* ---------- Opening: the jargon breaks ---------- */
+#bw-root .hero-break { --a: 1; --b: 1; position: relative; min-height: calc(100svh - 66px); }
+#bw-root .hero-break.js { height: 190vh; }
+#bw-root .hero-stage { position: sticky; top: 66px; height: calc(100svh - 66px); min-height: 520px; overflow: hidden; display: grid; place-items: center; padding: 2rem var(--pad-x); text-align: center; }
+#bw-root .hero-break:not(.js) .jargon { display: none; }
+#bw-root .jargon { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(1.2rem, 3vh, 2.2rem); padding: 9vh var(--pad-x) 0; }
+#bw-root .hero-break.broken .jargon { pointer-events: none; }
+#bw-root .jargon-eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--teal); opacity: calc(1 - var(--a) * 5); animation: btj-fade 0.8s 0.2s both; }
+/* the buzzwords get underlined and heckled, one after another, before anyone scrolls */
+#bw-root .jargon .jw { animation: btj-word 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--i) * 70ms + 0.3s); }
+#bw-root .jargon .buzz { position: relative; background: linear-gradient(var(--coral), var(--coral)) no-repeat 0 92% / 0% 0.08em; animation: btj-word 0.7s cubic-bezier(0.22, 1, 0.36, 1) both, btj-line 0.5s ease-out forwards; animation-delay: calc(var(--i) * 70ms + 0.3s), calc(var(--n) * 0.7s + 1.3s); }
+#bw-root .jargon .note { position: absolute; left: 50%; top: -0.6em; font-family: var(--serif); font-style: normal; font-size: 0.34em; line-height: 1; text-transform: none; white-space: nowrap; color: var(--sun); transform: translateX(-50%) rotate(-7deg); animation: btj-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--n) * 0.7s + 1.6s); }
+#bw-root .jargon .buzz:nth-of-type(even) .note { color: var(--teal); transform: translateX(-50%) rotate(6deg); }
+#bw-root .hero-cue { display: inline-flex; align-items: center; gap: 0.7rem; cursor: pointer; border: 0; border-radius: 999px; padding: 1rem 1.7rem; background: var(--coral); color: var(--navy); font: 800 0.82rem var(--sans); letter-spacing: 0.14em; text-transform: uppercase; opacity: calc(1 - var(--a) * 5); animation: btj-fade 0.8s 3.2s both, btj-ring 2.2s 4s ease-out infinite; }
+#bw-root .hero-cue i { font-style: normal; font-size: 1.1rem; animation: btj-bob 1.6s ease-in-out infinite; }
+#bw-root .hero-cue:hover { background: #fff; }
+#bw-root .hero-cue:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+@keyframes btj-fade { from { opacity: 0; } }
+@keyframes btj-word { from { translate: 0 0.5em; filter: opacity(0); } }
+@keyframes btj-line { to { background-size: 100% 0.08em; } }
+@keyframes btj-pop { from { opacity: 0; scale: 0.3; } }
+@keyframes btj-ring { 0% { box-shadow: 0 0 0 0 rgba(239, 91, 107, 0.6); } 70%, 100% { box-shadow: 0 0 0 22px rgba(239, 91, 107, 0); } }
+@keyframes btj-float { to { translate: 0 -12px; rotate: 8deg; } }
+#bw-root .jargon p { font-family: var(--disp); font-size: clamp(2.2rem, 6.4vw, 6.6rem); line-height: 1.3; text-transform: uppercase; color: rgba(255, 255, 255, 0.92); max-width: 15em; }
+#bw-root .jargon .jw { display: inline-block; will-change: transform, opacity; opacity: calc(1 - var(--a) * 1.25);
+  transform: translate(calc(var(--dx) * var(--a)), calc(var(--dy) * var(--a))) rotate(calc(var(--rot) * var(--a))) scale(calc(1 - var(--a) * 0.35)); }
+#bw-root .hero-break .shard { left: 50%; top: 50%; margin: calc(var(--s, 5rem) / -2) 0 0 calc(var(--s, 5rem) / -2); will-change: transform;
+  transform: translate(calc(var(--x) * (0.2 + 0.8 * var(--a))), calc(-34vh * (1 - var(--a)) + var(--y) * (0.13 + 0.87 * var(--a)))) rotate(calc(var(--r) * (0.4 + 0.6 * var(--a)))) scale(calc(0.5 + 0.5 * var(--a)));
+  animation: btj-float 4.5s ease-in-out infinite alternate; animation-delay: calc(var(--i, 0) * -0.8s); }
+#bw-root .plain { position: relative; z-index: 2; max-width: 62rem; opacity: var(--b); transform: translateY(calc((1 - var(--b)) * 48px)); }
+#bw-root .plain .eyebrow { color: var(--teal); margin-bottom: 1.4rem; }
+#bw-root .plain h1 { font-size: clamp(3.2rem, 9.5vw, 9.5rem); }
+#bw-root .plain h1 em { font-size: 0.8em; }
+#bw-root .plain p { font-size: clamp(1.05rem, 1.7vw, 1.35rem); max-width: 40rem; margin: 1.4rem auto 2rem; opacity: 0.85; }
+@keyframes btj-bob { 50% { transform: translateY(6px); } }
+
+/* ---------- The line she loves: words fill in as you scroll ---------- */
+#bw-root .mission { position: relative; max-width: 66rem; margin: 0 auto; padding: var(--pad-y) var(--pad-x) clamp(1.5rem, 3vw, 2.5rem); }
+#bw-root .mission-text { font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.9rem); line-height: 1.3; letter-spacing: -0.015em; }
+#bw-root .mission-text .w { color: rgba(17, 26, 56, 0.16); transition: color 0.35s ease; }
+#bw-root .mission-text .w.lit { color: var(--navy); }
+#bw-root .mission-text em .w.lit { color: var(--teal); }
+
+/* ---------- Team strip: one row that drifts sideways ---------- */
+#bw-root .made { padding: 0 0 var(--pad-y); overflow: hidden; }
+#bw-root .made-row { display: flex; gap: clamp(0.6rem, 1.2vw, 1rem); width: max-content; will-change: transform; }
+#bw-root .made-row figure { position: relative; flex: none; height: clamp(260px, 32vw, 440px); aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; background: var(--navy); }
+#bw-root .made-row figure.wide { aspect-ratio: 5 / 4; }
+#bw-root .made-row img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+#bw-root .made-row figure:hover img { transform: scale(1.05); }
+#bw-root .made-row figcaption { position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.7rem; padding: 0.6rem 0.85rem; border-radius: 12px; background: rgba(255, 255, 255, 0.94); color: var(--navy); font-size: 0.78rem; line-height: 1.3; }
+#bw-root .made-row figcaption b { display: block; font-family: var(--disp); font-weight: 400; font-size: 1.25rem; letter-spacing: 0.02em; }
+#bw-root .made-foot { padding: clamp(1.4rem, 3vw, 2rem) var(--pad-x) 0; font-size: 0.95rem; opacity: 0.75; }
+
+/* ---------- Her four-part method: the page changes color for each ---------- */
+#bw-root .method { min-height: 78vh; display: grid; align-content: center; gap: 1.2rem; position: relative; overflow: hidden; }
+#bw-root .method .num { font-family: var(--serif); font-size: 1.4rem; }
+#bw-root .method h2 { font-size: clamp(3.6rem, 14vw, 13rem); }
+#bw-root .method p { font-size: clamp(1.3rem, 2.8vw, 2.4rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; max-width: 44rem; }
+#bw-root .method-intro h2 { font-size: clamp(2.6rem, 7vw, 6rem); max-width: 18ch; }
+
+/* ---------- Case study cards ---------- */
+#bw-root .cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.8rem); margin-top: clamp(2rem, 4vw, 3rem); }
+#bw-root .case-card { display: block; text-decoration: none; }
+#bw-root .case-card figure { aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; }
+#bw-root .case-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+#bw-root .case-card:hover img { transform: scale(1.06) rotate(-1deg); }
+#bw-root .case-card h3 { font-family: var(--disp); font-weight: 400; font-size: clamp(1.8rem, 2.8vw, 2.6rem); line-height: 0.95; margin: 1rem 0 0.3rem; }
+#bw-root .case-card p { font-size: 0.9rem; opacity: 0.75; }
+#bw-root .case-card .go { display: inline-block; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+#bw-root .case-card:hover .go { transform: translateX(0.3em) rotate(-45deg); }
+
+/* ---------- Founder ---------- */
+#bw-root .founder { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+#bw-root .founder figure { border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; position: relative; }
+#bw-root .founder img { width: 100%; height: 112%; object-fit: cover; object-position: top; }
+#bw-root .founder blockquote { font-size: clamp(1.7rem, 3.6vw, 3.2rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+#bw-root .founder cite { display: block; margin-top: 1.4rem; font-style: normal; font-size: 0.95rem; }
+#bw-root .founder cite b { display: block; font-family: var(--disp); font-weight: 400; font-size: 1.5rem; letter-spacing: 0.02em; }
+
+/* ---------- Contact ---------- */
+#bw-root .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; position: relative; }
+#bw-root .contact h2 { font-size: clamp(3rem, 8vw, 7.5rem); }
+#bw-root .contact .lead { margin-top: 1.4rem; max-width: 30rem; font-size: 1.1rem; opacity: 0.85; }
+#bw-root .contact form { display: grid; gap: 1rem; }
+#bw-root .contact label { display: grid; gap: 0.35rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+#bw-root .contact input, #bw-root .contact textarea { font: 500 1rem var(--sans); color: inherit; background: transparent; border: 0; border-bottom: 1.5px solid currentColor; padding: 0.7rem 0; border-radius: 0; }
+#bw-root .contact input:focus-visible, #bw-root .contact textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+#bw-root .contact .btn { justify-self: start; background: none; cursor: pointer; font-family: var(--sans); margin-top: 0.6rem; }
+#bw-root .form-msg { font-size: 0.9rem; min-height: 1.4em; }
+
+#bw-root .site-footer .brand img { height: 40px; }
+
+@media (max-width: 760px) {
+  #bw-root .cases, #bw-root .founder, #bw-root .contact { grid-template-columns: 1fr; }
+  #bw-root .hero-break.js { height: 170vh; }
+  #bw-root .method { min-height: 60vh; }
+  #bw-root .drift { display: none; }
+  #bw-root .mock-note { font-size: 0.65rem; padding: 0.4rem 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #bw-root .mission-text .w { color: var(--navy); }
+  #bw-root .mission-text em .w { color: var(--teal); }
+  #bw-root .made { overflow-x: auto; }
+}
