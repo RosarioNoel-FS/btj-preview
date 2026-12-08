@@ -108,6 +108,14 @@
     new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; if (onScreen) requestAnimationFrame(frame); }, { threshold: 0 }).observe(row.parentNode);
   }
 
+  /* 3b. Method graphics replay every time they scroll back in (case.js only plays reveals once) */
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var mio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('in', e.isIntersecting); });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('#bw-root .mviz').forEach(function (m) { mio.observe(m); });
+  }
+
   /* 4. Contact form: not connected yet in the mock-up */
   var form = document.querySelector('#bw-root .contact form');
   if (form) form.addEventListener('submit', function (e) {
