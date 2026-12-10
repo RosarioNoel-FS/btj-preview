@@ -174,3 +174,28 @@
   #bw-root .mission-text em .w { color: var(--teal); }
   #bw-root .made { overflow-x: auto; }
 }
+
+/* ---------- Opening, version B (index-b.html): shards cut the jargon away and land as the logo ---------- */
+@property --cut-r { syntax: '<percentage>'; inherits: false; initial-value: 115%; }
+#bw-root .hero-cut { position: relative; min-height: calc(100svh - 66px); display: grid; place-items: center; overflow: hidden; padding: 2rem var(--pad-x); text-align: center; }
+#bw-root .cut-noise { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 var(--cut-r), transparent calc(var(--cut-r) + 7%)); mask-image: radial-gradient(circle at 50% 45%, #000 var(--cut-r), transparent calc(var(--cut-r) + 7%));
+  animation: cut-wipe 1.3s 1.2s cubic-bezier(0.7, 0, 0.3, 1) forwards, cut-gone 0.3s 2.3s forwards; }
+#bw-root .cut-noise p { margin: 0; white-space: nowrap; font-family: var(--disp); font-size: clamp(2.2rem, 6.6vw, 6rem); line-height: 1; text-transform: uppercase; color: rgba(255, 255, 255, 0.2); animation: btj-fade 0.5s calc(var(--i) * 70ms) both, cut-drift 14s linear infinite alternate; }
+#bw-root .cut-noise p:nth-child(even) { color: rgba(255, 255, 255, 0.11); animation-direction: normal, alternate-reverse; }
+#bw-root .cut-copy { position: relative; display: flex; flex-direction: column; align-items: center; }
+#bw-root .cut-mark { width: clamp(150px, 20vw, 270px); overflow: visible; margin-bottom: clamp(0.5rem, 2vh, 1.5rem); animation: cut-bob 3.5s 3s ease-in-out infinite alternate; }
+#bw-root .cut-mark polygon { transform-box: fill-box; transform-origin: center; animation: cut-in 1.5s calc(1s + var(--i) * 55ms) cubic-bezier(0.7, 0, 0.2, 1) both; }
+#bw-root .cut-copy h1 { font-size: clamp(4.2rem, 14vw, 13rem); animation: cut-rise 0.8s 2.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+#bw-root .cut-copy p { font-size: clamp(1.05rem, 1.7vw, 1.35rem); margin: clamp(1.6rem, 3.5vw, 3rem) 0 2rem; opacity: 0.85; animation: btj-fade 0.8s 2.7s both; }
+#bw-root .cut-copy .btn { animation: btj-fade 0.8s 2.9s both; }
+@keyframes cut-wipe { to { --cut-r: -10%; } }
+@keyframes cut-gone { to { opacity: 0; visibility: hidden; } }
+@keyframes cut-drift { from { transform: translateX(-2%); } to { transform: translateX(-14%); } }
+@keyframes cut-in { from { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(3.2); } }
+@keyframes cut-rise { from { opacity: 0; transform: translateY(0.35em); } }
+@keyframes cut-bob { to { translate: 0 -10px; } }
+@media (prefers-reduced-motion: reduce) {
+  #bw-root .cut-noise { display: none; }
+  #bw-root .hero-cut * { animation: none !important; }
+}
