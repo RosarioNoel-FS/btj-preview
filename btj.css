@@ -199,3 +199,15 @@
   #bw-root .cut-noise { display: none; }
   #bw-root .hero-cut * { animation: none !important; }
 }
+
+/* ---------- Opening, version C (index-c.html): a video of jargon paper tearing; copy arrives when the centre clears ---------- */
+#bw-root .hero-paper { position: relative; min-height: calc(100svh - 66px); display: grid; place-items: center; overflow: hidden; padding: 2rem var(--pad-x); text-align: center; background: var(--navy) url(assets/hero-c/end.jpg) center / cover; }
+#bw-root .hero-paper video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#bw-root .hero-paper::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(17, 26, 56, 0.75) 25%, rgba(17, 26, 56, 0) 70%); opacity: 0; transition: opacity 0.8s; }
+#bw-root .hero-paper .cut-copy { z-index: 1; }
+#bw-root .hero-paper .cut-copy > * { animation: none; opacity: 0; transform: translateY(0.35em); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+#bw-root .hero-paper .cut-copy p { transition-delay: 0.25s; } #bw-root .hero-paper .cut-copy .btn { transition-delay: 0.4s; }
+#bw-root .hero-paper.in::after { opacity: 1; }
+#bw-root .hero-paper.in .cut-copy > * { opacity: 1; transform: none; }
+#bw-root .hero-paper.in .cut-copy p { opacity: 0.85; }
+@media (prefers-reduced-motion: reduce) { #bw-root .hero-paper video { display: none; } }

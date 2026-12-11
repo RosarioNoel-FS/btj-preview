@@ -57,6 +57,19 @@
     window.addEventListener('resize', function () { hero.style.setProperty('--a', 0); aimWords(); update(); });
   }
 
+  /* 1c. Version C: show the headline once the paper has torn clear (or straight away if the video can't play) */
+  var paper = document.querySelector('#bw-root .hero-paper');
+  if (paper) {
+    var vid = paper.querySelector('video'), show = function () { paper.classList.add('in'); };
+    if (reduced) show();
+    else {
+      vid.addEventListener('timeupdate', function () { if (vid.currentTime > 3.1) show(); });
+      vid.addEventListener('ended', show); vid.addEventListener('error', show, true);
+      vid.play().catch(show);
+      setTimeout(show, 7000);
+    }
+  }
+
   /* 2. Team line: words fill in as you scroll (same behavior as the BTWN WRLDS mission line) */
   var scrub = document.querySelector('#bw-root [data-scrub-fill]');
   if (scrub && !reduced) {
