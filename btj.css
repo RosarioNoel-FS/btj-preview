@@ -210,4 +210,7 @@
 #bw-root .hero-paper.in::after { opacity: 1; }
 #bw-root .hero-paper.in .cut-copy > * { opacity: 1; transform: none; }
 #bw-root .hero-paper.in .cut-copy p { opacity: 0.85; }
+/* The three services turn teal one after another once the headline lands, and stay teal */
+#bw-root .hop span { font-weight: 700; transition: color 0.5s calc(1.2s + var(--i) * 0.35s); }
+#bw-root .hero-paper.in .hop span { color: var(--teal); }
 @media (prefers-reduced-motion: reduce) { #bw-root .hero-paper video { display: none; } }
