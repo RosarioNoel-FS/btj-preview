@@ -63,6 +63,7 @@
     var vid = paper.querySelector('video'), show = function () { paper.classList.add('in'); };
     if (reduced) show();
     else {
+      vid.defaultPlaybackRate = vid.playbackRate = 1.6;
       vid.addEventListener('timeupdate', function () { if (vid.currentTime > 3.1) show(); });
       vid.addEventListener('ended', show); vid.addEventListener('error', show, true);
       vid.play().catch(show);
